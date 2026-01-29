@@ -17,6 +17,8 @@ PRODUCT_PACKAGES += \
     MiuiCameraOverlayIcon \
     MiuiCameraOverlayLeicaed
 
+PRODUCT_PACKAGES += \
+
 # Permissions
 PRODUCT_COPY_FILES += \
     vendor/xiaomi/camera/configs/permissions/default-permissions-miuicamera.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/default-permissions/default-permissions-miuicamera.xml \
@@ -30,3 +32,18 @@ PRODUCT_COPY_FILES += \
 TARGET_SYSTEM_PROP += vendor/xiaomi/camera/configs/properties/system.prop
 
 $(call inherit-product, vendor/xiaomi/camera/camera-vendor.mk)
+
+PRODUCT_COPY_FILES += \
+# --- CONFIGURACIÓN AUTOMÁTICA (SAPPHIRE) ---
+
+# 1. Copiar Configuraciones XML/JSON/TXT (Detectar automáticamente)
+# Esto copiará camxoverridesettings.txt, sceneDetection.xml y toda la carpeta xiaomi/
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,vendor/xiaomi/camera/proprietary/vendor/etc/camera,$(TARGET_COPY_OUT_VENDOR)/etc/camera)
+
+# 2. Copiar Drivers de Sensor y Calibración (.bin)
+# Detectar todos los .bin que copiamos en lib64
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*.bin,vendor/xiaomi/camera/proprietary/system/lib64,$(TARGET_COPY_OUT_SYSTEM)/lib64)
+
+# --- FIN DE BLOQUE ---
